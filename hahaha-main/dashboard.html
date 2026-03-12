@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrade - User Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="db.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+
+    <button class="hamburger" id="hamburger-btn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="brand-name">EcoTrade</span>
+    </button>
+
+    <aside class="sidebar" id="sidebar">
+        <nav>
+            <a href="#" class="nav-item active">Dashboard</a>
+            <a href="#" class="nav-item">Waste Pricing</a>
+            <a href="#" class="nav-item">Nearest Shops</a>
+            <a href="#" class="nav-item">Geolocation</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile">
+             åå   <div class="profile-pic">J</div>
+                <div class="user-info">
+                    <span class="user-name">Juan</span>
+                    <span class="user-status">Pro Member</span>
+                </div>
+            </div>
+            <a href="#" class="settings-btn" title="Settings">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main" id="main-content">
+        <header class="header">
+            <h1 id="welcome-text">Good morning, Juan 👋</h1>
+            <p>Find the best prices and nearest shops today.</p>
+        </header>
+
+        <div class="user-grid">
+            <div class="left-column">
+                <section class="pricing-card">
+                    <h3>Current Waste Prices</h3>
+                    <div class="price-grid">
+                        <div class="price-tile">
+                            <span class="material">PET Plastic</span>
+                            <span class="price">₱12.50</span>
+                        </div>
+                        <div class="price-tile">
+                            <span class="material">Scrap Metal</span>
+                            <span class="price">₱28.00</span>
+                        </div>
+                        <div class="price-tile">
+                            <span class="material">Cardboard</span>
+                            <span class="price">₱5.00</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="statistics-container">
+                    <div class="stats-header">
+                        <div>
+                            <h3>Monthly Exchange Overview</h3>
+                            <p class="stats-subtitle">Jan – Dec 2025 · Davao City</p>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="legend-item">
+                                <span class="legend-dot" style="background:#4ade80"></span> Exchanges
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-dot" style="background:#60a5fa"></span> Listings
+                            </span>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="wasteChart"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="right-column">
+                <h3>Nearby Junkshops</h3>
+                <div class="shop-list">
+                    <div class="shop-card">
+                        <span class="shop-name">Green Recycle Hub</span>
+                        <span class="shop-meta">0.8 km away • <span class="open">Open now</span></span>
+                    </div>
+                    <div class="shop-card">
+                        <span class="shop-name">Metro Scrap Center</span>
+                        <span class="shop-meta">1.5 km away • <span class="closed">Closes 5PM</span></span>
+                    </div>
+                    <div class="shop-card">
+                        <span class="shop-name">Davao Eco-Waste</span>
+                        <span class="shop-meta">2.3 km away • <span class="open">Open now</span></span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+    // --- Sidebar Toggle ---
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const main = document.getElementById('main-content');
+        sidebar.classList.toggle('show');
+        main.classList.toggle('sidebar-open');
+    }
+
+    document.addEventListener('click', (e) => {
+        const sidebar = document.getElementById('sidebar');
+        const btn = document.getElementById('hamburger-btn');
+        if (sidebar.classList.contains('show') &&
+            !sidebar.contains(e.target) &&
+            !btn.contains(e.target)) {
+            toggleSidebar();
+        }
+    });
+
+    // --- Chart Initialization ---
+    const ctx = document.getElementById('wasteChart').getContext('2d');
+    const mutedColor = '#6b9970';
+
+    const greenGrad = ctx.createLinearGradient(0, 0, 0, 300);
+    greenGrad.addColorStop(0, 'rgba(74, 222, 128, 0.3)');
+    greenGrad.addColorStop(1, 'rgba(74, 222, 128, 0)');
+
+    const blueGrad = ctx.createLinearGradient(0, 0, 0, 300);
+    blueGrad.addColorStop(0, 'rgba(96, 165, 250, 0.3)');
+    blueGrad.addColorStop(1, 'rgba(96, 165, 250, 0)');
+
+    const yellowGrad = ctx.createLinearGradient(0, 0, 0, 300);
+    yellowGrad.addColorStop(0, 'rgba(251, 191, 36, 0.3)');
+    yellowGrad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [
+                {
+                    label: 'Plastic Bottles',
+                    data: [100, 130, 120, 150, 160, 145, 170, 180, 175, 190, 185, 200],
+                    borderColor: '#4ade80',
+                    backgroundColor: greenGrad,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#4ade80',
+                    pointBorderColor: '#0b160f',
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 7,
+                    fill: true,
+                    borderWidth: 2,
+                },
+                {
+                    label: 'Metal',
+                    data: [80, 95, 110, 90, 130, 120, 140, 155, 145, 160, 150, 165],
+                    borderColor: '#60a5fa',
+                    backgroundColor: blueGrad,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#60a5fa',
+                    pointBorderColor: '#0b160f',
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 7,
+                    fill: true,
+                    borderWidth: 2,
+                },
+                {
+                    label: 'Cardboard',
+                    data: [60, 70, 65, 80, 75, 90, 85, 95, 88, 100, 92, 110],
+                    borderColor: '#fbbf24',
+                    backgroundColor: yellowGrad,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#fbbf24',
+                    pointBorderColor: '#0b160f',
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 7,
+                    fill: true,
+                    borderWidth: 2,
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'top',
+                    align: 'end',
+                    labels: {
+                        color: mutedColor,
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        pointStyleWidth: 8,
+                        padding: 20,
+                        font: { size: 12 }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: '#0b160f',
+                    borderColor: '#1a2e21',
+                    borderWidth: 1,
+                    titleColor: '#e8f5e9',
+                    bodyColor: '#6b9970',
+                    padding: 12,
+                    cornerRadius: 10,
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    grid: { color: 'rgba(255, 255, 255, 0.04)', drawBorder: false },
+                    ticks: { color: mutedColor, font: { size: 11 } },
+                    border: { display: false }
+                },
+                x: {
+                    grid: { color: 'rgba(255, 255, 255, 0.04)', drawBorder: false },
+                    ticks: { color: mutedColor, font: { size: 11 } },
+                    border: { display: false }
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
